@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VERTIE | Geleceği Birlikte Büyütelim</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+        }
+        /* Sayfa geçiş animasyonu */
+        .page-content {
+            display: none;
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+        .page-content.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+        }
+        /* Resim yükleme efekti */
+        .img-placeholder {
+            background: #f1f5f9;
+            position: relative;
+            overflow: hidden;
+        }
+        .img-placeholder::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            transform: translateX(-100%);
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent);
+            animation: shimmer 1.5s infinite;
+        }
+        @keyframes shimmer {
+            100% { transform: translateX(100%); }
+        }
+        .kit-point {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .kit-point:hover {
+            transform: scale(1.2);
+            box-shadow: 0 0 15px rgba(16, 185, 129, 0.6);
+        }
+        .logo-img {
+            height: 48px;
+            width: auto;
+            object-fit: contain;
+        }
+        .team-card img {
+            transition: transform 0.5s ease;
+        }
+        .team-card:hover img {
+            transform: scale(1.05);
+        }
+        .sponsor-logo {
+            max-height: 80px;
+            max-width: 160px;
+            object-fit: contain;
+        }
+        /* Slider Butonları */
+        .slider-btn {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(8px);
+            transition: all 0.3s ease;
+        }
+        .slider-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900">
+
+    <!-- Navigasyon Menüsü -->
+    <nav class="fixed w-full z-50 glass-effect border-b border-emerald-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <div class="flex items-center space-x-3 cursor-pointer" onclick="navigateTo('home')">
+                    <img src="https://r.resimlink.com/wmxZrsy.png" alt="VERTIE Logo" class="logo-img">
+                    <span class="text-2xl font-extrabold tracking-tighter text-emerald-800 uppercase">VERTIE</span>
+                </div>
+                <div class="hidden md:flex space-x-8 font-semibold text-slate-600">
+                    <button onclick="navigateTo('home')" class="nav-link hover:text-emerald-600 transition">Ana Sayfa</button>
+                    <button onclick="navigateTo('about')" class="nav-link hover:text-emerald-600 transition">Hikayemiz</button>
+                    <button onclick="navigateTo('fields')" class="nav-link hover:text-emerald-600 transition">Sahalarımız</button>
+                    <button onclick="navigateTo('kit')" class="nav-link hover:text-emerald-600 transition">Eğitim Kiti</button>
+                    <button onclick="navigateTo('sponsors')" class="nav-link hover:text-emerald-600 transition">Sponsorlar</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ANA SAYFA -->
+    <main id="home" class="page-content active pt-32 min-h-screen">
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center justify-center text-center py-20">
+            <div class="inline-block px-4 py-1 bg-emerald-100 text-emerald-700 rounded-full text-sm font-bold mb-6 italic">
+                Tighten Your Ties Between You And A Greener Future!
+            </div>
+            <h1 class="text-6xl lg:text-8xl font-extrabold text-slate-900 mb-8 leading-tight">
+                Tarımın Geleceği <br> <span class="text-emerald-600">Sizin Ellerinizde</span>
+            </h1>
+            <p class="text-xl text-slate-500 max-w-3xl mb-12">
+                Toprak olmadan, sadece teknoloji ve bilinçle tarımın sınırlarını yeniden çiziyoruz. Gelecek nesilleri dikey tarım teknolojisiyle tanıştırıyoruz.
+            </p>
+            <div class="flex space-x-4">
+                <button onclick="navigateTo('about')" class="px-10 py-4 bg-emerald-600 text-white rounded-2xl font-bold shadow-xl shadow-emerald-200 hover:bg-emerald-700 transition transform hover:-translate-y-1">Ekibimizi Tanıyın</button>
+                <button onclick="navigateTo('kit')" class="px-10 py-4 bg-white text-emerald-600 border-2 border-emerald-100 rounded-2xl font-bold hover:bg-emerald-50 transition">Kiti İncele</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- HİKAYEMİZ & EKİBİMİZ -->
+    <main id="about" class="page-content pt-32 min-h-screen">
+        <section class="max-w-7xl mx-auto px-4 py-16 border-b border-slate-100">
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div class="relative">
+                    <div class="absolute -top-4 -left-4 w-24 h-24 bg-emerald-100 rounded-full z-0 opacity-50"></div>
+                    <h2 class="text-4xl font-extrabold text-slate-900 mb-6 relative z-10 text-emerald-800">Bizim Hikayemiz</h2>
+                    <p class="text-slate-600 leading-relaxed mb-6 text-lg">
+                        VERTIE öncelikle kurulan 5 kişilik ekibimizin beyin fırtınası sonucunda <strong>Gelecekteki Açlık Problemine</strong> çözüm bulmak amacıyla gerçekleştirilmesi düşünen bir projedir. 
+                    </p>
+                    <p class="text-slate-600 leading-relaxed mb-6 text-lg">
+                        VERTIE <strong>Bayer</strong>'den aldığı ilk destekle birlikte ortaokul 5 ve 6. sınıfta bulunan çocuklara yönelik eğitim kitleri sunmaktadır.
+                    </p>
+                    <p class="text-slate-600 leading-relaxed text-lg italic border-l-4 border-emerald-500 pl-6">
+                        Amacımız, gelecekte azalacak olan tarım alanlarına dikkat çekerken, dikey tarımla toprak olmadan da üretim yapılabileceği konusunda küçük yaşlardan bilinç oluşturmaktır.
+                    </p>
+                </div>
+                <div class="bg-emerald-600 p-8 rounded-[3rem] text-white flex flex-col justify-center items-center text-center shadow-2xl">
+                    <h3 class="text-2xl font-bold mb-4">Küçük Yaşta Büyük Bilinç</h3>
+                    <p class="text-emerald-50 opacity-90 leading-relaxed italic">
+                        "Eğitim kitlerimizle çocuklar, bir bitkinin toprak olmadan sadece su ve besinle nasıl büyüdüğünü bizzat deneyimliyorlar."
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ekip Bölümü -->
+        <section class="max-w-7xl mx-auto px-4 py-20">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-extrabold text-slate-900">Vizyonun Arkasındaki Ekibimiz</h2>
+                <p class="text-slate-500 mt-4 font-medium">Fikirleri gerçeğe dönüştüren 5 kişilik çekirdek kadro.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8">
+                <!-- Üye Kartları - Loading lazy eklendi -->
+                <div class="team-card group text-center">
+                    <div class="img-placeholder relative mb-4 overflow-hidden rounded-[2.5rem] aspect-[4/5] shadow-lg border-4 border-white">
+                        <img src="https://r.resimlink.com/nJtAC.jpg" alt="Ali ŞENGÜL" class="w-full h-full object-cover" loading="lazy">
+                    </div>
+                    <h4 class="text-xl font-bold text-slate-800 leading-tight">Ali ŞENGÜL</h4>
+                    <p class="text-emerald-600 text-sm font-semibold uppercase tracking-wider">Kurucu Ortak</p>
+                </div>
+
+                <div class="team-card group text-center">
+                    <div class="img-placeholder relative mb-4 overflow-hidden rounded-[2.5rem] aspect-[4/5] shadow-lg border-4 border-white">
+                        <img src="https://r.resimlink.com/IfKo1VQdyv.jpg" alt="Cansu Gençalioğlu" class="w-full h-full object-cover" loading="lazy">
+                    </div>
+                    <h4 class="text-xl font-bold text-slate-800 leading-tight">Cansu Gençalioğlu</h4>
+                    <p class="text-emerald-600 text-sm font-semibold uppercase tracking-wider">Kurucu Ortak</p>
+                </div>
+
+                <div class="team-card group text-center">
+                    <div class="img-placeholder relative mb-4 overflow-hidden rounded-[2.5rem] aspect-[4/5] shadow-lg border-4 border-white">
+                        <img src="https://r.resimlink.com/ClQj-t.jpg" alt="Zeynep Sena ŞENTÜRK" class="w-full h-full object-cover" loading="lazy">
+                    </div>
+                    <h4 class="text-xl font-bold text-slate-800 leading-tight">Zeynep Sena ŞENTÜRK</h4>
+                    <p class="text-emerald-600 text-sm font-semibold uppercase tracking-wider">Kurucu Ortak</p>
+                </div>
+
+                <div class="team-card group text-center">
+                    <div class="img-placeholder relative mb-4 overflow-hidden rounded-[2.5rem] aspect-[4/5] shadow-lg border-4 border-white">
+                        <img src="https://r.resimlink.com/C7kyN.jpg" alt="Eliz ÜSTÜN" class="w-full h-full object-cover" loading="lazy">
+                    </div>
+                    <h4 class="text-xl font-bold text-slate-800 leading-tight">Eliz ÜSTÜN</h4>
+                    <p class="text-emerald-600 text-sm font-semibold uppercase tracking-wider">Kurucu Ortak</p>
+                </div>
+
+                <div class="team-card group text-center">
+                    <div class="img-placeholder relative mb-4 overflow-hidden rounded-[2.5rem] aspect-[4/5] shadow-lg border-4 border-white">
+                        <img src="https://r.resimlink.com/JWzsjBX.jpg" alt="Eda GİRGİN" class="w-full h-full object-cover" loading="lazy">
+                    </div>
+                    <h4 class="text-xl font-bold text-slate-800 leading-tight">Eda GİRGİN</h4>
+                    <p class="text-emerald-600 text-sm font-semibold uppercase tracking-wider">Kurucu Ortak</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- SAHALARIMIZ -->
+    <main id="fields" class="page-content pt-32 min-h-screen">
+        <section class="max-w-7xl mx-auto px-4 py-20 text-center">
+            <h2 class="text-4xl font-extrabold text-slate-900 mb-16">Üretim ve Eğitim Sahalarımız</h2>
+            <div class="grid md:grid-cols-2 gap-10">
+                <!-- İzmir -->
+                <div onclick="openGallery('İZMİR')" class="group relative bg-white p-4 rounded-[2.5rem] shadow-lg cursor-pointer hover:shadow-2xl transition overflow-hidden">
+                    <div class="h-64 bg-emerald-50 rounded-[2rem] flex items-center justify-center relative overflow-hidden">
+                        <img src="https://r.resimlink.com/ZDi5YUalfW.png" class="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:scale-110 transition duration-700">
+                        <div class="absolute inset-0 bg-emerald-900/40 transition"></div>
+                        <h3 class="text-4xl font-black text-white relative z-10">İZMİR</h3>
+                    </div>
+                    <p class="mt-4 text-slate-500 font-medium italic">Fotoğrafları incelemek için tıklayın</p>
+                </div>
+                <!-- Amasya -->
+                <div onclick="openGallery('AMASYA')" class="group relative bg-white p-4 rounded-[2.5rem] shadow-lg cursor-pointer hover:shadow-2xl transition overflow-hidden">
+                    <div class="h-64 bg-blue-50 rounded-[2rem] flex items-center justify-center relative overflow-hidden">
+                        <img src="https://r.resimlink.com/PEs_H0a.png" class="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:scale-110 transition duration-700">
+                        <div class="absolute inset-0 bg-blue-900/40 transition"></div>
+                        <h3 class="text-4xl font-black text-white relative z-10">AMASYA</h3>
+                    </div>
+                    <p class="mt-4 text-slate-500 font-medium italic">Fotoğrafları incelemek için tıklayın</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- EĞİTİM KİTİ -->
+    <main id="kit" class="page-content pt-32 min-h-screen">
+        <section class="max-w-7xl mx-auto px-4 py-20">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-extrabold text-slate-900">Topraksız Tarım Kitimiz</h2>
+                <p class="text-slate-500 mt-4">Küçük eller, büyük teknoloji ile buluşuyor.</p>
+            </div>
+
+            <div class="bg-white rounded-[3rem] p-8 lg:p-16 shadow-2xl relative mb-16">
+                <div class="grid lg:grid-cols-2 gap-16 items-center">
+                    <div class="relative group">
+                        <div class="rounded-[2.5rem] overflow-hidden shadow-xl border-8 border-slate-50">
+                            <img src="https://r.resimlink.com/oea7VmAZkGb.jpeg" alt="VERTIE Kit Kutusu" class="w-full h-auto" id="main-kit-img">
+                        </div>
+                        
+                        <!-- Etkileşimli Noktalar -->
+                        <div class="absolute top-1/4 left-1/4 kit-point w-10 h-10 bg-emerald-600/80 rounded-full flex items-center justify-center text-white font-bold border-4 border-white" 
+                             onmouseover="updateKitDetail('Eğitici Tasarım', 'Kutumuz çocukların ilgisini çekecek şekilde özel olarak tasarlandı. İçeriğinde tüm kurulum adımları mevcuttur.', 'https://r.resimlink.com/oea7VmAZkGb.jpeg')">
+                            !
+                        </div>
+                        <div class="absolute bottom-1/4 right-1/4 kit-point w-10 h-10 bg-blue-600/80 rounded-full flex items-center justify-center text-white font-bold border-4 border-white"
+                             onmouseover="updateKitDetail('Yetiştirme Süngeri', 'Tohumların sağlıklı bir şekilde tutunup çimlenebileceği özel dokulu süngerler.', 'https://r.resimlink.com/RJ5hxq1.jpeg')">
+                            !
+                        </div>
+                        <div class="absolute bottom-1/3 right-1/2 kit-point w-10 h-10 bg-amber-500/80 rounded-full flex items-center justify-center text-white font-bold border-4 border-white"
+                             onmouseover="updateKitDetail('Besin ve Solüsyonlar', 'Bitkinin toprak yerine ihtiyaç duyduğu tüm mineralleri sağlayan özel karışımlar.', 'https://r.resimlink.com/FP_kb.jpeg')">
+                            !
+                        </div>
+                    </div>
+
+                    <div class="space-y-8">
+                        <div>
+                            <h3 id="kit-title" class="text-3xl font-extrabold text-emerald-800 mb-4 tracking-tight">Kiti Keşfetmek İçin İşaretlere Gel</h3>
+                            <p id="kit-desc" class="text-lg text-slate-600 leading-relaxed">
+                                Görsel üzerindeki noktaların üzerine gelerek VERTIE eğitim kitinin içeriği hakkında detaylı bilgi alabilirsiniz. 
+                            </p>
+                        </div>
+                        
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="p-4 bg-emerald-50 rounded-2xl flex flex-col items-center text-center cursor-pointer hover:bg-emerald-100 transition" onclick="updateKitDetail('Yetiştirme Süngeri', 'Tohumların sağlıklı bir şekilde tutunup çimlenebileceği özel dokulu süngerler.', 'https://r.resimlink.com/RJ5hxq1.jpeg')">
+                                <img src="https://r.resimlink.com/RJ5hxq1.jpeg" class="w-16 h-16 rounded-xl object-cover mb-2 border-2 border-white shadow-sm" alt="Sünger">
+                                <span class="text-xs font-bold text-emerald-700">Sünger</span>
+                            </div>
+                            <div class="p-4 bg-blue-50 rounded-2xl flex flex-col items-center text-center cursor-pointer hover:bg-blue-100 transition" onclick="updateKitDetail('Solüsyonlar', 'Bitki gelişimi için gerekli olan A ve B besin karışımları.', 'https://r.resimlink.com/FP_kb.jpeg')">
+                                <img src="https://r.resimlink.com/FP_kb.jpeg" class="w-16 h-16 rounded-xl object-cover mb-2 border-2 border-white shadow-sm" alt="Solüsyon">
+                                <span class="text-xs font-bold text-blue-700">Solüsyon</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- SPONSORLAR -->
+    <main id="sponsors" class="page-content pt-32 min-h-screen">
+        <section class="max-w-7xl mx-auto px-4 py-20 text-center">
+            <h2 class="text-4xl font-extrabold text-slate-900 mb-6">Bize İnananlar ve Destekçilerimiz</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+                <div class="bg-white p-10 rounded-[2.5rem] shadow-lg border border-slate-50 hover:shadow-2xl transition duration-500 flex flex-col items-center justify-center group">
+                    <img src="https://r.resimlink.com/g_57zRDVxXj.jpg" alt="BAYER" class="sponsor-logo mb-6 group-hover:scale-110 transition">
+                    <h4 class="font-bold text-slate-800">BAYER</h4>
+                    <span class="text-emerald-600 text-xs font-bold uppercase mt-2">Ana Destekçi & Partner</span>
+                </div>
+                <div class="bg-white p-10 rounded-[2.5rem] shadow-lg border border-slate-50 hover:shadow-2xl transition duration-500 flex flex-col items-center justify-center group">
+                    <img src="https://r.resimlink.com/LCetN2UywZ5v.png" alt="Küresel Akıl Derneği" class="sponsor-logo mb-6 group-hover:scale-110 transition">
+                    <h4 class="font-bold text-slate-800 text-center leading-tight">Küresel Akıl Derneği</h4>
+                </div>
+                <div class="bg-white p-10 rounded-[2.5rem] shadow-lg border border-slate-50 hover:shadow-2xl transition duration-500 flex flex-col items-center justify-center group">
+                    <img src="https://r.resimlink.com/AVBGTW.png" alt="YGA" class="sponsor-logo mb-6 group-hover:scale-110 transition">
+                    <h4 class="font-bold text-slate-800">YGA</h4>
+                    <p class="text-slate-400 text-xs mt-2 italic">Young Guru Academy</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- GALERİ MODAL (POPUP SLIDER) -->
+    <div id="gallery-modal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/95 p-4 md:p-10">
+        <!-- Kapat Butonu -->
+        <button onclick="closeGallery()" class="absolute top-5 right-5 md:top-10 md:right-10 text-white hover:text-emerald-400 transition z-[110]">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+        </button>
+
+        <div class="max-w-5xl w-full flex flex-col items-center relative">
+            <h2 id="modal-title" class="text-2xl md:text-3xl font-extrabold text-white mb-6 tracking-widest uppercase">SAHA GÖRÜNÜMÜ</h2>
+            
+            <div class="relative w-full aspect-video rounded-3xl overflow-hidden border-2 border-white/10 group bg-slate-900">
+                <!-- Resim -->
+                <img id="slider-img" src="" class="w-full h-full object-contain transition-opacity duration-500" alt="Saha Fotoğrafı">
+                
+                <!-- Navigasyon Butonları -->
+                <button onclick="changeSlide(-1)" class="slider-btn absolute left-4 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full flex items-center justify-center text-white">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+                    </svg>
+                </button>
+                <button onclick="changeSlide(1)" class="slider-btn absolute right-4 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full flex items-center justify-center text-white">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                    </svg>
+                </button>
+
+                <!-- Slider Sayacı -->
+                <div class="absolute bottom-4 right-4 bg-black/50 text-white px-3 py-1 rounded-full text-xs font-bold">
+                    <span id="slide-index">1</span> / <span id="total-slides">3</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ALT BİLGİ -->
+    <footer class="py-16 border-t border-slate-200 mt-20 bg-slate-100/50">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <div class="flex flex-col items-center mb-8">
+                <img src="https://r.resimlink.com/wmxZrsy.png" alt="VERTIE" class="h-14 w-auto mb-6 opacity-80">
+                <p class="text-emerald-700 font-extrabold tracking-widest uppercase text-sm mb-4">Tighten Your Ties Between You And A Greener Future!</p>
+                <p class="text-slate-400 text-sm">© 2026 VERTIE. Tüm hakları saklıdır.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Sayfa Verileri ve Fotoğraflar
+        const fieldData = {
+            'İZMİR': [
+                'https://r.resimlink.com/ZDi5YUalfW.png',
+                'https://r.resimlink.com/mXsy3kU9.png',
+                'https://r.resimlink.com/JFtZ-g8.png'
+            ],
+            'AMASYA': [
+                'https://r.resimlink.com/PEs_H0a.png',
+                'https://r.resimlink.com/z34VFJns1agk.png',
+                'https://r.resimlink.com/n8i_Ar.png'
+            ]
+        };
+
+        let currentCity = 'İZMİR';
+        let currentIndex = 0;
+
+        function navigateTo(pageId) {
+            document.querySelectorAll('.page-content').forEach(p => p.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Galeri Fonksiyonları
+        function openGallery(city) {
+            currentCity = city;
+            currentIndex = 0;
+            const modal = document.getElementById('gallery-modal');
+            document.getElementById('modal-title').innerText = city + " SAHAMIZ";
+            updateSlider();
+            modal.style.display = 'flex';
+        }
+
+        function closeGallery() {
+            document.getElementById('gallery-modal').style.display = 'none';
+        }
+
+        function changeSlide(direction) {
+            const photos = fieldData[currentCity];
+            currentIndex = (currentIndex + direction + photos.length) % photos.length;
+            updateSlider();
+        }
+
+        function updateSlider() {
+            const photos = fieldData[currentCity];
+            const imgElement = document.getElementById('slider-img');
+            
+            imgElement.style.opacity = '0';
+            setTimeout(() => {
+                imgElement.src = photos[currentIndex];
+                document.getElementById('slide-index').innerText = currentIndex + 1;
+                document.getElementById('total-slides').innerText = photos.length;
+                imgElement.style.opacity = '1';
+            }, 200);
+        }
+
+        function updateKitDetail(title, desc) {
+            document.getElementById('kit-title').innerText = title;
+            document.getElementById('kit-desc').innerText = desc;
+        }
+
+        // Klavye ile slider kontrolü
+        document.addEventListener('keydown', (e) => {
+            if (document.getElementById('gallery-modal').style.display === 'flex') {
+                if (e.key === 'ArrowLeft') changeSlide(-1);
+                if (e.key === 'ArrowRight') changeSlide(1);
+                if (e.key === 'Escape') closeGallery();
+            }
+        });
+    </script>
+</body>
+</html>
